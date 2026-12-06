@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffb6d5">
+<title>A Special Day For You 💗</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg,#ffe0ef,#dceeff,#ffffff);
+    color: #70415d;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+.heart {
+    position: absolute;
+    bottom: -30px;
+    animation: floatUp linear infinite;
+    opacity: .7;
+}
+@keyframes floatUp {
+    to {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+.screen {
+    display: none;
+    min-height: 100vh;
+    position: relative;
+    z-index: 2;
+    padding: 35px 20px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+.screen.active {
+    display: flex;
+    animation: appear .8s ease;
+}
+@keyframes appear {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
+}
+h1 {
+    font-size: clamp(35px,9vw,65px);
+    color: #e65b9e;
+    margin-bottom: 20px;
+    text-shadow: 2px 3px 10px #ffffff;
+}
+h2 {
+    color: #d95799;
+    margin-bottom: 18px;
+    font-size: 30px;
+}
+p {
+    line-height: 1.8;
+    font-size: 17px;
+}
+.card {
+    width: min(100%,500px);
+    padding: 35px 25px;
+    border-radius: 30px;
+    background: rgba(255,255,255,.76);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 12px 40px #df8bb555;
+    border: 1px solid white;
+}
+button {
+    border: none;
+    padding: 15px 28px;
+    border-radius: 40px;
+    background: linear-gradient(120deg,#ff76b7,#91bfff);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 12px 5px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px #d879ae66;
+    transition: .3s;
+}
+button:active {
+    transform: scale(.94);
+}
+button:hover {
+    transform: translateY(-4px);
+}
+.emoji {
+    font-size: 65px;
+    margin: 15px;
+    animation: bounce 2s infinite;
+}
+@keyframes bounce {
+    50% {transform:translateY(-12px);}
+}
+.balloon {
+    position: fixed;
+    bottom: -150px;
+    font-size: 48px;
+    z-index: 1;
+    animation: balloonUp 12s linear infinite;
+    pointer-events: none;
+}
+@keyframes balloonUp {
+    to {transform:translateY(-120vh) rotate(15deg);}
+}
+.gift {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 115px;
+    height: 125px;
+    background: #ff9fce;
+    border-radius: 18px;
+    margin: 12px;
+    font-size: 48px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px #d879ae55;
+    transition: .3s;
+}
+.gift:hover {
+    transform: scale(1.08) rotate(-4deg);
+}
+.gift small {
+    font-size: 13px;
+    color: white;
+    margin-top: 8px;
+}
+#message {
+    margin-top: 20px;
+    font-size: 18px;
+    min-height: 65px;
+    line-height: 1.7;
+}
+.progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 5px;
+    background: linear-gradient(90deg,#ff65ad,#79aaff);
+    width: 0%;
+    z-index: 10;
+    transition: .5s;
+}
+.confetti {
+    position: fixed;
+    top: -20px;
+    width: 9px;
+    height: 12px;
+    animation: fall 4s linear forwards;
+    z-index: 20;
+    pointer-events: none;
+}
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(900deg);
+        opacity: 0;
+    }
+}
+.footer {
+    margin-top: 25px;
+    font-size: 13px;
+    opacity: .7;
+}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+<div class="progress" id="progress"></div>
+<!-- SCREEN 1 -->
+<section class="screen active" id="s1">
+    <div class="card">
+        <div class="emoji">💗</div>
+        <h1>Hey You!</h1>
+        <p>Someone has prepared a little something special for you...</p>
+        <p style="margin-top:15px;">Are you ready for a little adventure? ✨</p>
+        <button onclick="go(2)">LET'S BEGIN 💕</button>
+    </div>
+</section>
+<!-- SCREEN 2 -->
+<section class="screen" id="s2">
+    <div class="card">
+        <div class="emoji">🎀</div>
+        <h2>Welcome to Your Day!</h2>
+        <p>Today isn't just another ordinary day.</p>
+        <p>It's a day to celebrate someone who deserves happiness, beautiful memories and endless smiles.</p>
+        <button onclick="go(3)">CONTINUE ✨</button>
+    </div>
+</section>
+<!-- SCREEN 3 -->
+<section class="screen" id="s3">
+    <div class="card">
+        <div class="emoji">🎈</div>
+        <h2>Let The Celebration Begin!</h2>
+        <p>Imagine a sky full of balloons, a thousand stars and a world full of beautiful colours.</p>
+        <p>Because today, the celebration is all about you!</p>
+        <button onclick="celebrate();go(4)">MAKE IT MAGICAL 🌟</button>
+    </div>
+</section>
+<!-- SCREEN 4 -->
+<section class="screen" id="s4">
+    <div class="card">
+        <div class="emoji">🎂</div>
+        <h1>HAPPY BIRTHDAY!</h1>
+        <p>May your new chapter be filled with laughter, peace, wonderful surprises and unforgettable memories.</p>
+        <p style="font-size:27px;margin-top:20px;">💗 🦋 💙</p>
+        <button onclick="celebrate();go(5)">NEXT SURPRISE 🎁</button>
+    </div>
+</section>
+<!-- SCREEN 5 -->
+<section class="screen" id="s5">
+    <div class="card">
+        <div class="emoji">💌</div>
+        <h2>A Little Message</h2>
+        <p>Some people make ordinary moments a little more memorable.</p>
+        <p>So here's a reminder:</p>
+        <p style="color:#df5599;font-weight:bold;margin-top:15px;">
+        Never stop being yourself. Keep dreaming, keep growing and keep smiling. 💗
+        </p>
+        <button onclick="go(6)">ONE MORE THING 🌸</button>
+    </div>
+</section>
+<!-- SCREEN 6 -->
+<section class="screen" id="s6">
+    <div class="card">
+        <div class="emoji">🎁</div>
+        <h2>Choose Your Surprise!</h2>
+        <p>Three little gifts are waiting for you.</p>
+    <div>
+        <div class="gift" onclick="openGift(1)">🎀<small>Gift One</small></div>
+        <div class="gift" onclick="openGift(2)">💝<small>Gift Two</small></div>
+        <div class="gift" onclick="openGift(3)">🦋<small>Gift Three</small></div>
+    </div>
+    <div id="message"></div>
+    <button onclick="go(7)">FINAL SURPRISE ✨</button>
+</div>
+</section>
+<!-- SCREEN 7 -->
+<section class="screen" id="s7">
+    <div class="card">
+        <div class="emoji">🌷</div>
+        <h1>For You 💗</h1>
+        <p>May every sunrise bring you hope.</p>
+        <p>May every challenge make you stronger.</p>
+        <p>May every new day give you a reason to smile.</p>
+        <p style="margin-top:20px;font-size:23px;color:#df5599;">
+            Happy Birthday! 🎂
+        </p>
+        <button onclick="go(8)">THE LAST PAGE 💌</button>
+    </div>
+</section>
+<!-- SCREEN 8 -->
+<section class="screen" id="s8">
+    <div class="card">
+        <div class="emoji">💗</div>
+        <h1>That's All!</h1>
+        <h2>Have the most beautiful birthday!</h2>
+        <p>Keep this little memory as a reminder that someone wished to make your day a little more special.</p>
+        <p style="font-size:30px;margin-top:20px;">🎂 🎀 🦋 💙</p>
+        <button onclick="restart()">REPLAY THE MAGIC ↻</button>
+        <div class="footer">Made with care 💗</div>
+    </div>
+</section>
+<script>
+let current = 1;
+function go(number) {
+    document.querySelectorAll('.screen').forEach(s => {
+        s.classList.remove('active');
+    });
+    const next = document.getElementById('s' + number);
+    if (!next) return;
+    next.classList.add('active');
+    current = number;
+    document.getElementById('progress').style.width =
+        (number / 8 * 100) + '%';
+    window.scrollTo({top:0,behavior:'smooth'});
+    if(number === 4 || number === 8) {
+        celebrate();
+    }
+}
+function restart() {
+    document.getElementById('message').innerHTML = '';
+    go(1);
+}
+const giftMessages = {
+    1: "🎀 Your first gift: May your life always be colourful and beautiful!",
+    2: "💝 Your second gift: May you find happiness in the smallest moments!",
+    3: "🦋 Your third gift: May all your beautiful dreams find their way to you!"
+};
+function openGift(number) {
+    document.getElementById('message').innerHTML =
+        giftMessages[number];
+    celebrate();
+}
+function celebrate() {
+    for(let i=0;i<90;i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random()*100 + 'vw';
+        c.style.background =
+            ['#ff70b5','#8dbbff','#ffffff','#ffd166'][Math.floor(Math.random()*4)];
+        c.style.animationDuration = (2+Math.random()*3)+'s';
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),5000);
+    }
+}
+// Floating hearts
+const particles = document.getElementById('particles');
+setInterval(()=>{
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.innerHTML = ['💗','💕','🩷','✨','🦋'][Math.floor(Math.random()*5)];
+    h.style.left = Math.random()*100+'vw';
+    h.style.animationDuration = (6+Math.random()*7)+'s';
+    h.style.fontSize = (15+Math.random()*20)+'px';
+    particles.appendChild(h);
+    setTimeout(()=>h.remove(),14000);
+},700);
+// Floating balloons
+function createBalloon() {
+    const b = document.createElement('div');
+    b.className = 'balloon';
+    b.innerHTML = ['🎈','🎈','🎀','💗'][Math.floor(Math.random()*4)];
+    b.style.left = Math.random()*95+'vw';
+    b.style.animationDuration = (9+Math.random()*8)+'s';
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),18000);
+}
+setInterval(createBalloon,1800);
+</script>
+</body>
+</html>
